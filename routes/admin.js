@@ -1,6 +1,7 @@
 const express = require("express");
 
 const adminController = require("../controllers/admin");
+const isAuth = require("../middleware/isAuth");
 
 const router = express.Router();
 
@@ -11,10 +12,11 @@ router.get("/add-product", adminController.getAddProduct);
 router.post("/add-product", adminController.postAddProduct);
 
 // GET/POST /admin/edit-product/:id
-router.get("/edit-product/:id", adminController.getEditProduct);
-router.post("/edit-product/:id", adminController.postEditProduct);
+router.get("/edit-product/:id", isAuth, adminController.getEditProduct);
+
+router.post("/edit-product/:id", isAuth, adminController.postEditProduct);
 
 // POST /admin/delete-product/:id
-router.post("/delete-product/:id", adminController.postDeleteProduct);
+router.post("/delete-product/:id", isAuth, adminController.postDeleteProduct);
 
 module.exports = router;

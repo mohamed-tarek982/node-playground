@@ -1,3 +1,4 @@
+const { validationResult } = require("express-validator");
 const { User } = require("../models");
 
 const renderSignup = (
@@ -15,8 +16,16 @@ exports.getSignup = (req, res) => {
 };
 
 exports.postSignup = async (req, res, next) => {
-  const email = (req.body.email || "").trim().toLowerCase();
-  const { password = "" } = req.body;
+  const { email, password } = req.body;
+
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return renderSignup(res, {
+      status: 422,
+      errorMessage: errors.array()[0].msg,
+      email,
+    });
+  }
 
   try {
     if (await User.exists({ email })) {
@@ -53,8 +62,16 @@ exports.getLogin = (req, res) => {
 const bcrypt = require("bcryptjs");
 
 exports.postLogin = async (req, res, next) => {
-  const email = (req.body.email || "").trim().toLowerCase();
-  const { password = "" } = req.body;
+  const { email, password = "" } = req.body;
+
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return renderLogin(res, {
+      status: 422,
+      errorMessage: errors.array()[0].msg,
+      email,
+    });
+  }
 
   try {
     const user = await User.findOne({ email });
