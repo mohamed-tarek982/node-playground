@@ -1,4 +1,5 @@
 const { validationResult } = require("express-validator");
+
 const { User } = require("../models");
 
 const renderSignup = (
@@ -28,13 +29,6 @@ exports.postSignup = async (req, res, next) => {
   }
 
   try {
-    if (await User.exists({ email })) {
-      return renderSignup(res, {
-        status: 422,
-        errorMessage: "An account with this email already exists.",
-        email,
-      });
-    }
     // ensure the password is hashed before storing it in the database
     const hashedPassword = await bcrypt.hash(password, 12);
 

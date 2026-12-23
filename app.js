@@ -51,7 +51,9 @@ app.use((req, res, next) => {
 });
 
 const adminRoutes = require("./routes/admin");
+
 const shopRoutes = require("./routes/shop");
+
 const authRoutes = require("./routes/auth");
 
 app.use("/admin", adminRoutes);

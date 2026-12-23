@@ -4,6 +4,7 @@ const router = express.Router();
 const { body } = require("express-validator");
 
 const authController = require("../controllers/auth");
+const { User } = require("../models");
 
 const validateEmail = body("email")
   .trim()
@@ -18,6 +19,8 @@ const validateEmail = body("email")
   })
   .normalizeEmail();
 
+// signup only: runs after validateEmail, so the value is already normalized
+
 const validateSignupPassword = [
   body("password")
     .isLength({ min: 6 })
@@ -30,10 +33,18 @@ const validateSignupPassword = [
   }),
 ];
 
+const validateEmailNotTaken = body("email").custom(async (value) => {
+  if (await User.exists({ email: value })) {
+    throw new Error("An account with this email already exists.");
+  }
+  return true;
+});
+
 router.get("/signup", authController.getSignup);
 router.post(
   "/signup",
   validateEmail,
+  validateEmailNotTaken,
   validateSignupPassword,
   authController.postSignup,
 );
