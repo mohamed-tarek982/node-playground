@@ -229,3 +229,20 @@ button:focus-visible,
   opacity: 1;
   border-bottom: 2px solid #f59e0b;
 }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 2rem 0;
+}
+
+.pagination .btn.active {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.pagination .btn {
+  flex: 0 0 auto;
+  min-width: 2.5rem;
+}

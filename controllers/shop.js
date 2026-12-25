@@ -1,10 +1,18 @@
 const { Product } = require("../models");
 
 exports.getProducts = async (req, res) => {
-  console.log("Current user:");
+  const page = +req.query.page || 1;
+  const itemsPerPage = 1;
+  const skip = (page - 1) * itemsPerPage;
+
+  const totalProducts = await Product.countDocuments();
+  const totalPages = Math.ceil(totalProducts / itemsPerPage);
+
   res.render("shop/products", {
     pageTitle: "Products",
-    products: await Product.find().populate("userId", "name email"), // populate the userId field with the user's name and email
+    products: await Product.find().skip(skip).limit(itemsPerPage),
+    currentPage: page,
+    totalPages: totalPages,
   });
 };
 

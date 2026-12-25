@@ -28,3 +28,12 @@ block content
       p No products found.
 
 
+
+    if totalPages > 1
+      nav.pagination
+        if currentPage > 1
+          a.btn.btn-outline(href=`?page=${currentPage - 1}`) Previous
+        - for (let i = 1; i <= totalPages; i++)
+          a.btn(class=(i === currentPage ? "btn-primary active" : "btn-outline") href=`?page=${i}`)= i
+        if currentPage < totalPages
+          a.btn.btn-outline(href=`?page=${currentPage + 1}`) Next
