@@ -28,3 +28,10 @@ html(lang="en")
     block content
 
     footer.footer &copy; 2026 MyShop. All rights reserved.
+
+    script(src="/socket.io/socket.io.js")
+    script.
+      const socket = io();
+      socket.on("connect", () => console.log("Socket connected:", socket.id));
+      socket.on("disconnect", () => console.log("Socket disconnected"));
+    block scripts

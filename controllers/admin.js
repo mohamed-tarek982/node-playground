@@ -1,4 +1,5 @@
 const { Product } = require("../models");
+const { getIO } = require("../utils/socket");
 
 exports.getAddProduct = (req, res) => {
   res.render("admin/add-product", { pageTitle: "Add Product" });
@@ -7,13 +8,22 @@ exports.getAddProduct = (req, res) => {
 exports.postAddProduct = async (req, res) => {
   const { productName, price, imageUrl, description } = req.body;
 
-  await Product.create({
+  const product = await Product.create({
     title: productName,
     price,
     imageUrl,
     description,
     userId: req.user._id,
   });
+
+  getIO().emit("product:created", {
+    id: product._id.toString(),
+    title: product.title,
+    price: product.price,
+    imageUrl: product.imageUrl,
+    description: product.description,
+  });
+
   res.redirect("/shop/products");
 };
 

@@ -37,3 +37,17 @@ block content
           a.btn(class=(i === currentPage ? "btn-primary active" : "btn-outline") href=`?page=${i}`)= i
         if currentPage < totalPages
           a.btn.btn-outline(href=`?page=${currentPage + 1}`) Next
+
+block scripts
+  script.
+    // Re-fetch this page and swap in its list, so cards and pagination stay server-rendered
+    socket.on("product:created", async () => {
+      try {
+        const res = await fetch(location.href);
+        if (!res.ok) return;
+        const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+        document.querySelector("main.container").replaceWith(doc.querySelector("main.container"));
+      } catch (err) {
+        console.error("Could not refresh products:", err);
+      }
+    });

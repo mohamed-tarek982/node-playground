@@ -75,16 +75,14 @@ app.use((err, req, res, next) => {
 });
 
 const { mongoConnect } = require("./utils/database");
+const { initSocket } = require("./utils/socket");
 
 mongoConnect()
-  .then(() => User.findOrCreate({ name: "Tarek", email: "test@test.com" }))
-  .then((user) => {
-    app.set("testUserId", user._id);
-  })
   .then(() => {
-    app.listen(3000, () => {
+    const server = app.listen(3000, () => {
       console.log("Server is running on http://localhost:3000");
     });
+    initSocket(server);
   })
   .catch((err) => {
     console.error("Failed to initialize database:", err);

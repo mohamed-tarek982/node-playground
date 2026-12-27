@@ -6,8 +6,8 @@ const Order = require("./order");
 const userSchema = new mongoose.Schema({
   name: { type: String },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-  // bcrypt hash; optional because the seeded test user has no password
-  password: { type: String },
+  // bcrypt hash
+  password: { type: String, required: true },
   cart: {
     items: [
       {
@@ -22,14 +22,6 @@ const userSchema = new mongoose.Schema({
     ],
   },
 });
-
-userSchema.statics.findOrCreate = function ({ name, email }) {
-  return this.findOneAndUpdate(
-    { email },
-    { $setOnInsert: { name, email, cart: { items: [] } } },
-    { upsert: true, new: true },
-  );
-};
 
 userSchema.methods.addToCart = async function (productId) {
   const product = await Product.findByIdSafe(productId);

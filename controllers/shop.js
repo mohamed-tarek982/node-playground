@@ -2,7 +2,7 @@ const { Product } = require("../models");
 
 exports.getProducts = async (req, res) => {
   const page = +req.query.page || 1;
-  const itemsPerPage = 1;
+  const itemsPerPage = 2;
   const skip = (page - 1) * itemsPerPage;
 
   const totalProducts = await Product.countDocuments();
@@ -10,7 +10,11 @@ exports.getProducts = async (req, res) => {
 
   res.render("shop/products", {
     pageTitle: "Products",
-    products: await Product.find().skip(skip).limit(itemsPerPage),
+    // newest first, so a just-added product shows up on page 1
+    products: await Product.find()
+      .sort({ _id: -1 })
+      .skip(skip)
+      .limit(itemsPerPage),
     currentPage: page,
     totalPages: totalPages,
   });
